@@ -1,0 +1,11 @@
+{
+  "features": [
+    "Compares snowball, avalanche and a custom payoff order side by side",
+    "Shows debt-free date, total interest and total paid for each order",
+    "Simulates month by month with freed minimums rolling over to the next debt",
+    "Warns when a minimum never covers the monthly interest",
+    "Chart of total balance owed by month, and your list saved in the browser"
+  ],
+  "how": "Each month, interest is `balance x APR / 12` on every open debt. Minimums are paid first, then the extra amount plus freed minimums go to the first debt in the chosen order. Snowball sorts by smallest balance, avalanche by highest APR. The simulation stops at 600 months.",
+  "topics": ["debt-payoff", "snowball-method", "avalanche-method", "personal-finance", "debt-free"]
+}

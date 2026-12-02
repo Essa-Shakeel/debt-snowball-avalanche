@@ -1,0 +1,14 @@
+{
+  "name": "debt-snowball-avalanche",
+  "version": "1.0.0",
+  "description": "Compare snowball, avalanche and your own order: payoff date, total interest, month by month.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "author": "Essa Shakeel (https://www.essashakeel.com)",
+  "homepage": "https://essa-shakeel.github.io/debt-snowball-avalanche/",
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\"",
+    "start": "npx --yes serve ."
+  }
+}

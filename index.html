@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" style="--accent:#dc2626">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Debt Snowball vs Avalanche · Free Open-Source Calculator</title>
+<meta name="description" content="Compare snowball, avalanche and your own order: payoff date, total interest, month by month.">
+<meta property="og:title" content="Debt Snowball vs Avalanche">
+<meta property="og:description" content="Compare snowball, avalanche and your own order: payoff date, total interest, month by month.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://essa-shakeel.github.io/debt-snowball-avalanche/">
+<meta property="og:image" content="https://essa-shakeel.github.io/debt-snowball-avalanche/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://essa-shakeel.github.io/debt-snowball-avalanche/assets/og.png">
+<meta name="theme-color" content="#dc2626">
+<meta name="author" content="Essa Shakeel">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23dc2626'/%3E%3Ctext x='16' y='22' font-size='17' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3E$%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="https://essa-shakeel.github.io/finance-100/">Finance 100</a>
+  <span class="tag">#13 · Debt</span>
+  <a class="gh" href="https://github.com/Essa-Shakeel/debt-snowball-avalanche">View source on GitHub</a>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <h1>Debt Snowball vs Avalanche</h1>
+    <p class="lead">Compare snowball, avalanche and your own order: payoff date, total interest, month by month.</p>
+  </section>
+
+  <div class="grid wide">
+    <form id="inputs" class="card" autocomplete="off" onsubmit="return false">
+      <h2>Your debts</h2>
+      <p class="muted">Enter each balance, its annual rate and the minimum on the latest statement. Your list is saved in this browser only.</p>
+      <div id="debts"></div>
+      <label class="field"><span>Extra each month ($)</span><input type="number" name="extra" value="250" min="0" step="any"><small>Paid on top of all the minimums</small></label>
+    </form>
+    <section id="results" class="card" aria-live="polite">
+      <h2>Results</h2>
+      <div id="kpis" class="kpis"></div>
+      <p class="note" id="verdict"></p>
+      <h3>Strategy comparison</h3>
+      <div id="table"></div>
+      <h3>Total owed by month</h3>
+      <div class="chart"><canvas id="chart" role="img" aria-label="Line chart of the total balance owed each month under snowball, avalanche and your own order"></canvas></div>
+    </section>
+  </div>
+
+  <section class="card how">
+    <h2>How it works</h2>
+    <p>Each month, every debt gains interest of <code>balance x APR / 12</code>, rounded to the cent. Every open debt then gets its minimum. The rest of your budget (the extra amount plus the minimums freed by debts already cleared) goes to one debt at a time, in the order the strategy picks.</p>
+    <ul>
+      <li><strong>Snowball</strong> pays the smallest balance first. It clears debts sooner, which keeps people motivated.</li>
+      <li><strong>Avalanche</strong> pays the highest APR first. It usually costs the least interest.</li>
+      <li><strong>Your order</strong> uses the order of the rows in the table above.</li>
+    </ul>
+    <p>Freed minimums roll over. When a card is paid off, its minimum is added to the payment on the next debt, so the total you pay each month does not drop.</p>
+    <p>Limits: the simulation runs at most 600 months. If the minimums do not cover the monthly interest, a debt never clears and the page says so. Rates are treated as fixed, and fees, rate changes and new charges are not modelled.</p>
+  </section>
+</main>
+<footer class="foot"><div class="wrap">
+  Built by <a href="https://www.essashakeel.com">Essa Shakeel</a> ·
+  <a href="https://github.com/Essa-Shakeel/debt-snowball-avalanche">Source code (MIT)</a> ·
+  Part of <a href="https://essa-shakeel.github.io/finance-100/">Finance 100</a>, 100 free open-source money tools.<br>
+  Educational tool, not financial advice. Runs 100% in your browser: nothing you type is sent anywhere.
+</div></footer>
+</body>
+</html>
